@@ -1,49 +1,38 @@
 ---
+import { getImage } from "astro:assets";
 import { render } from "astro:content";
 import ReadingLayout from "../../layouts/ReadingLayout.astro";
-import {
-  formatEscritoDate,
-  getEscritos,
-  isoDate,
-  type Escrito,
-} from "../../utils/escritos";
-
-export const prerender = true;
-
-export async function getStaticPaths() {
-  const escritos = await getEscritos();
-
-  return escritos.map((escrito, index) => ({
-    params: { slug: escrito.data.slug },
-    props: {
-      escrito,
-      prev: escritos[index - 1] ?? null,
-      next: escritos[index + 1] ?? null,
-    },
-  }));
-}
+import { blogAlternates, blogPath, t, type Locale } from "../../i18n";
+import { formatPostDate, isoDate, postSlug, type Post } from "../../utils/blog";
 
 interface Props {
-  escrito: Escrito;
-  prev: Escrito | null;
-  next: Escrito | null;
+  locale: Locale;
+  post: Post;
+  prev: Post | null;
+  next: Post | null;
 }
 
-const { escrito, prev, next } = Astro.props;
-const { Content } = await render(escrito);
-const { title, date } = escrito.data;
+const { locale, post, prev, next } = Astro.props;
+const copy = t(locale);
+const { Content } = await render(post);
+const { title, description, date, draft, cover } = post.data;
+const shareImage = cover ? await getImage({ src: cover, width: 1200, format: "jpg" }) : null;
 ---
 
 <ReadingLayout
+  locale={locale}
   title={`${title} | Martín Palmieri`}
-  description={`${title} — un escrito de Martín Palmieri.`}
+  description={description}
+  alternates={blogAlternates(postSlug(post))}
 >
+  {shareImage && <meta slot="head" property="og:image" content={new URL(shareImage.src, Astro.site ?? Astro.url).href} />}
   <main>
     <article>
       <header class="story-header">
         <h1>{title}</h1>
         <p class="date">
-          <time datetime={isoDate(date)}>{formatEscritoDate(date)}</time>
+          <time datetime={isoDate(date)}>{formatPostDate(date, locale)}</time>
+          {draft && <span class="draft"> {copy.blog.draft}</span>}
         </p>
         <div class="story-rule" aria-hidden="true"></div>
       </header>
@@ -53,15 +42,15 @@ const { title, date } = escrito.data;
     </article>
     {
       (prev || next) && (
-        <nav class="story-footer" aria-label="Más escritos">
+        <nav class="story-footer" aria-label={copy.blog.morePosts}>
           {prev && (
-            <a href={`/leer/${prev.data.slug}`}>
+            <a href={blogPath(locale, postSlug(prev))}>
               <span aria-hidden="true">← </span>
               {prev.data.title}
             </a>
           )}
           {next && (
-            <a class="next" href={`/leer/${next.data.slug}`}>
+            <a class="next" href={blogPath(locale, postSlug(next))}>
               {next.data.title}
               <span aria-hidden="true"> →</span>
             </a>
@@ -123,8 +112,9 @@ const { title, date } = escrito.data;
   }
 
   .story :global(h2) {
-    margin: 2.4em 0 0.9em;
-    font-size: 1.08em;
+    margin: 2em 0 0.6em;
+    font-size: 1.65em;
+    line-height: 1.15;
     font-weight: 400;
     letter-spacing: -0.03em;
   }
@@ -137,6 +127,52 @@ const { title, date } = escrito.data;
     border: 0;
     border-top: 1px solid rgba(3, 41, 143, 0.22);
     margin: 2em 0;
+  }
+
+  .draft {
+    color: theme("colors.riso.red");
+  }
+
+  .story :global(a) {
+    color: theme("colors.cobalt");
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .story :global(a:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .story :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 2.2em 0 0.7em;
+    border: 3px solid theme("colors.ink");
+  }
+
+  /* A line in italics right under a picture is its caption. */
+  .story :global(p:has(img) > em) {
+    display: block;
+    font-size: 0.82em;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+
+  .story :global(p:has(img)) {
+    margin-bottom: 2.2em;
+  }
+
+  .story :global(blockquote) {
+    margin: 1.6em 0;
+    padding: 0.1em 0 0.1em 1.2em;
+    border-left: 4px solid theme("colors.riso.red");
+  }
+
+  .story :global(blockquote p) {
+    margin: 0.55em 0;
   }
 
   .story-footer {

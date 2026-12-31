@@ -6,10 +6,10 @@ import NavTile from "./NavTile.astro";
 import Wordmark from "./Wordmark.astro";
 import contact from "../../data/contact.json";
 import { features } from "../../data/features";
-import { cvPath, hreflangAlternates, t, type Locale } from "../../i18n";
+import { blogPath, cvPath, hreflangAlternates, t, type Locale } from "../../i18n";
 import antonUrl from "../../assets/fonts/anton-latin.woff2?url";
 import cvIcon from "../../assets/home/icon-cv.png";
-import readIcon from "../../assets/home/icon-read.svg";
+import blogIcon from "../../assets/home/icon-blog.png";
 import musicIcon from "../../assets/home/icon-music.png";
 import artIcon from "../../assets/home/icon-art.png";
 import contactIcon from "../../assets/home/icon-contact.png";
@@ -31,7 +31,7 @@ const copy = t(locale);
 
 const tiles: Tile[] = [
   { label: copy.tiles.cv, image: cvIcon, href: cvPath(locale) },
-  ...(locale === "es" ? [{ label: copy.tiles.read, image: readIcon, href: "/leer" }] : []),
+  { label: copy.tiles.blog, image: blogIcon, href: blogPath(locale) },
   ...(features.music ? [{ label: copy.tiles.music, image: musicIcon, dialog: "music-dialog" }] : []),
   ...(features.art ? [{ label: copy.tiles.art, image: artIcon, dialog: "art-dialog" }] : []),
   { label: copy.tiles.contact, image: contactIcon, dialog: "contact-dialog" },

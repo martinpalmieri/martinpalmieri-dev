@@ -10,7 +10,7 @@ const en = {
   mainNav: "Main",
   tiles: {
     cv: "CV",
-    read: "Read",
+    blog: "Blog",
     music: "Music",
     art: "Art",
     contact: "Contact",
@@ -31,6 +31,13 @@ const en = {
     statusOf: "of",
     present: "Present",
   },
+  blog: {
+    title: "Blog | Martín Palmieri",
+    description: "Things Martín Palmieri is making, and how it is going.",
+    morePosts: "More posts",
+    empty: "Nothing here yet.",
+    draft: "Draft",
+  },
   footer: {
     navLabel: "Social media and contact links",
     email: "Email",
@@ -47,7 +54,7 @@ const es: typeof en = {
   mainNav: "Navegación principal",
   tiles: {
     cv: "CV",
-    read: "Leer",
+    blog: "Blog",
     music: "Música",
     art: "Arte",
     contact: "Contacto",
@@ -67,6 +74,13 @@ const es: typeof en = {
     next: "Experiencia siguiente",
     statusOf: "de",
     present: "Actualidad",
+  },
+  blog: {
+    title: "Blog | Martín Palmieri",
+    description: "Las cosas que está haciendo Martín Palmieri y cómo le van saliendo.",
+    morePosts: "Más entradas",
+    empty: "Todavía no hay nada.",
+    draft: "Borrador",
   },
   footer: {
     navLabel: "Redes sociales y contacto",

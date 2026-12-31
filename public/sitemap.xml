@@ -10,4 +10,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://martinpalmieri.dev/blog</loc>
+  </url>
+  <url>
+    <loc>https://martinpalmieri.dev/es/blog</loc>
+  </url>
+  <url>
+    <loc>https://martinpalmieri.dev/blog/i-make-video-games-now</loc>
+  </url>
+  <url>
+    <loc>https://martinpalmieri.dev/es/blog/i-make-video-games-now</loc>
+  </url>
 </urlset>

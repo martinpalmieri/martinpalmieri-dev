@@ -1,24 +1,31 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import Frame from "../components/Frame.astro";
+import { homePath, t, type Locale } from "../i18n";
 
 interface Props {
   title: string;
   description: string;
+  locale?: Locale;
+  alternates?: { hreflang: string; href: string }[];
 }
 
-const { title, description } = Astro.props;
+const { title, description, locale = "es", alternates } = Astro.props;
+const copy = t(locale);
 ---
 
-<BaseLayout lang="es" title={title} description={description} bodyClass="bg-cobalt">
-  <meta slot="head" name="theme-color" content="#03298F" />
+<BaseLayout lang={locale} title={title} description={description} bodyClass="bg-cobalt" alternates={alternates}>
+  <Fragment slot="head">
+    <meta name="theme-color" content="#03298F" />
+    <slot name="head" />
+  </Fragment>
 
-  <Frame locale="es">
-    <a slot="top" class="back" href="/es">
+  <Frame locale={locale}>
+    <a slot="top" class="back" href={homePath(locale)}>
       <svg viewBox="0 0 26 12" aria-hidden="true">
         <path d="M25 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path>
       </svg>
-      <span><span class="sr-only">Volver a </span>martinpalmieri.dev</span>
+      <span><span class="sr-only">{copy.backTo}</span>martinpalmieri.dev</span>
     </a>
 
     <div class="sheet">

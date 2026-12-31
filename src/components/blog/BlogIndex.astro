@@ -1,32 +1,49 @@
 ---
 import ReadingLayout from "../../layouts/ReadingLayout.astro";
-import { formatEscritoDate, getEscritos, isoDate } from "../../utils/escritos";
+import { blogAlternates, blogPath, t, type Locale } from "../../i18n";
+import { formatPostDate, isoDate, getPosts, postSlug } from "../../utils/blog";
 
-export const prerender = true;
+interface Props {
+  locale: Locale;
+}
 
-const escritos = await getEscritos();
+const { locale } = Astro.props;
+const copy = t(locale);
+const posts = await getPosts(locale);
 ---
 
-<ReadingLayout title="Escritos | Martín Palmieri" description="Escritos de Martín Palmieri.">
+<ReadingLayout
+  locale={locale}
+  title={copy.blog.title}
+  description={copy.blog.description}
+  alternates={blogAlternates()}
+>
   <main>
     <header class="index-header">
-      <h1>Escritos</h1>
+      <h1>Blog</h1>
       <div class="rule" aria-hidden="true"></div>
     </header>
-    <ul class="entries">
-      {
-        escritos.map(escrito => (
-          <li>
-            <a class="entry" href={`/leer/${escrito.data.slug}`}>
-              <span class="entry-title">{escrito.data.title}</span>
-              <time class="entry-date" datetime={isoDate(escrito.data.date)}>
-                {formatEscritoDate(escrito.data.date)}
-              </time>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {posts.length === 0 && <p class="empty">{copy.blog.empty}</p>}
+    {
+      posts.length > 0 && (
+        <ul class="entries">
+          {posts.map(post => (
+            <li>
+              <a class="entry" href={blogPath(locale, postSlug(post))}>
+                <span>
+                  <span class="entry-title">{post.data.title}</span>
+                  <span class="entry-text">{post.data.description}</span>
+                </span>
+                <span class="entry-date">
+                  <time datetime={isoDate(post.data.date)}>{formatPostDate(post.data.date, locale)}</time>
+                  {post.data.draft && <span class="draft"> {copy.blog.draft}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </main>
 </ReadingLayout>
 
@@ -79,6 +96,22 @@ const escritos = await getEscritos();
     font: 500 11px/1.5 Arial, Helvetica, sans-serif;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+  }
+
+  .entry-text {
+    display: block;
+    margin: 0.35rem 0 0;
+    max-width: 34em;
+    font: 400 1rem/1.5 Georgia, "Iowan Old Style", "Times New Roman", serif;
+    opacity: 0.8;
+  }
+
+  .draft {
+    color: theme("colors.riso.red");
+  }
+
+  .empty {
+    font: italic 400 1.15rem/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif;
   }
 
   .entry:focus-visible {
