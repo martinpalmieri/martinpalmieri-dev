@@ -10,6 +10,8 @@ Impe is a boy with a saucepan on his head who wants to go to the sun.
 For that he needs a rocket. The rocket costs 500 neons.  
 He has none.
 
+It all started when my brother told me he and his son were vibe coding games together. He'd bought an arcade machine and was making the games his son wanted to play on it. I wanted my nephew to have a game from his uncle, too. At first I called it *Reach the Sun*. Then I started writing the story and Impe came to life.
+
 I wrote the whole story and designed every minigame. The fun part was figuring out how a kid like Impe could get his hands on 500 neons.
 
 I'm a software developer. Give me a website and I'll build it.  

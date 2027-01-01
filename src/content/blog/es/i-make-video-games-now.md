@@ -10,6 +10,8 @@ Impe es un nene con una olla en la cabeza que quiere ir al sol.
 Para eso necesita un cohete. El cohete cuesta 500 neones.  
 Impe tiene 0.
 
+Todo empezó cuando mi hermano me contó que estaba haciendo juegos con su hijo a puro *vibe coding*. Se había comprado una máquina de arcade y le hacía los juegos que el nene quería jugar ahí. Yo también quería hacerle uno a mi sobrino. Al principio lo llamé *Reach the Sun*. Después me puse a escribir la historia y ahí cobró vida Impe.
+
 Escribí toda la historia y diseñé cada uno de los minijuegos. Lo divertido fue pensar de dónde iba a sacar 500 neones un nene como Impe.
 
 Soy desarrollador de software. Dame una página web y te la hago.  
