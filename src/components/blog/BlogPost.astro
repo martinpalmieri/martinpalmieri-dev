@@ -15,7 +15,7 @@ interface Props {
 const { locale, post, prev, next } = Astro.props;
 const copy = t(locale);
 const { Content } = await render(post);
-const { title, description, date, draft, cover } = post.data;
+const { title, description, date, draft, cover, trailer } = post.data;
 const shareImage = cover ? await getImage({ src: cover, width: 1200, format: "jpg" }) : null;
 ---
 
@@ -38,6 +38,20 @@ const shareImage = cover ? await getImage({ src: cover, width: 1200, format: "jp
       </header>
       <div class="story">
         <Content />
+        {trailer && (
+          <div class="trailer">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${trailer}`}
+              title={`${locale === "es" ? "Tráiler" : "Trailer"} · ${title}`}
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+            <a href={`https://www.youtube.com/watch?v=${trailer}`}>
+              {locale === "es" ? "Ver el tráiler en YouTube" : "Watch the trailer on YouTube"}
+            </a>
+          </div>
+        )}
       </div>
     </article>
     {
@@ -143,6 +157,18 @@ const shareImage = cover ? await getImage({ src: cover, width: 1200, format: "jp
   .story :global(a:focus-visible) {
     outline: 2px solid currentColor;
     outline-offset: 3px;
+  }
+
+  .trailer iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.7em;
+    border: 3px solid theme("colors.ink");
+  }
+
+  .trailer a {
+    font-size: 0.85em;
   }
 
   .story :global(img) {

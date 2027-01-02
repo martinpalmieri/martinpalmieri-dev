@@ -13,6 +13,8 @@ const blog = defineCollection({
       draft: z.boolean().default(false),
       /** The picture people see when the post is shared. */
       cover: image().optional(),
+      /** YouTube video ID for the trailer in the post's language. */
+      trailer: z.string().regex(/^[\w-]{11}$/).optional(),
     }),
 });
 
