@@ -1,0 +1,152 @@
+---
+import { t, type Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const copy = t(Astro.props.locale);
+---
+
+<dialog id="game-dialog" aria-labelledby="game-title">
+  <div class="toolbar">
+    <h2 id="game-title"></h2>
+  <a target="_blank" rel="noopener noreferrer">{copy.games.open} ↗</a>
+    <form method="dialog">
+      <button type="submit">{copy.close}</button>
+    </form>
+  </div>
+  <iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#game-dialog")!;
+  const title = dialog.querySelector("h2")!;
+  const external = dialog.querySelector("a")!;
+  const frame = dialog.querySelector("iframe")!;
+
+  document.querySelectorAll<HTMLAnchorElement>("a[data-embed]").forEach(link => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      // itch.io hides its download button at iframe widths of 320px and below.
+      if (link.dataset.view === "download" && window.innerWidth < 348) return;
+
+      event.preventDefault();
+      dialog.dataset.view = link.dataset.view;
+      title.textContent = frame.title = link.dataset.title!;
+      external.href = link.href;
+      frame.src = link.dataset.embed!;
+      dialog.showModal();
+    });
+  });
+
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener("close", () => {
+    // Stop playback and release the game when the panel closes.
+    if (!dialog.open) frame.removeAttribute("src");
+  });
+</script>
+
+<style>
+  :global(html:has(#game-dialog[open])) {
+    overflow: hidden;
+  }
+
+  dialog {
+    width: min(94vw, 1100px, 150dvh);
+    max-width: none;
+    max-height: 96dvh;
+    padding: 0;
+    border: 3px solid theme("colors.ink");
+    background: theme("colors.paper");
+    color: theme("colors.ink");
+    box-shadow: 6px 6px 0 theme("colors.ink");
+  }
+
+  dialog::backdrop {
+    background: rgb(3 41 143 / 0.85);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  h2 {
+    margin-right: auto;
+    font: 400 1.5rem/1.1 theme("fontFamily.display");
+    text-transform: uppercase;
+  }
+
+  a {
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border: 2px solid currentColor;
+    font-weight: 700;
+  }
+
+  button:hover {
+    background: theme("colors.riso.yellow");
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+
+  dialog[open][data-view="game"] {
+    display: flex;
+    flex-direction: column;
+    width: 96vw;
+    height: 96dvh;
+  }
+
+  [data-view="game"] iframe {
+    flex: 1;
+    min-height: 0;
+  }
+
+  dialog[data-view="download"] {
+    width: min(94vw, 558px);
+  }
+
+  [data-view="download"] iframe {
+    height: 167px;
+  }
+
+  @media (max-width: 560px) {
+    h2 {
+      font-size: 1.25rem;
+    }
+
+    .toolbar {
+      column-gap: 0.5rem;
+    }
+  }
+
+  @media (max-width: 450px) {
+    [data-view="trailer"] h2 {
+      flex-basis: 100%;
+    }
+
+    form {
+      margin-left: auto;
+    }
+  }
+</style>

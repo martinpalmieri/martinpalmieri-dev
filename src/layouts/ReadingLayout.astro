@@ -8,9 +8,10 @@ interface Props {
   description: string;
   locale?: Locale;
   alternates?: { hreflang: string; href: string }[];
+  wide?: boolean;
 }
 
-const { title, description, locale = "es", alternates } = Astro.props;
+const { title, description, locale = "es", alternates, wide = false } = Astro.props;
 const copy = t(locale);
 ---
 
@@ -29,7 +30,7 @@ const copy = t(locale);
     </a>
 
     <div class="sheet">
-      <div class="book">
+      <div class:list={["book", { wide }]}>
         <slot />
       </div>
     </div>
@@ -75,6 +76,10 @@ const copy = t(locale);
     width: 100%;
     max-width: 710px;
     margin: 0 auto;
+  }
+
+  .wide {
+    max-width: 1120px;
   }
 
   .back:focus-visible {

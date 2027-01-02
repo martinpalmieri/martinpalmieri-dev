@@ -14,6 +14,12 @@ export function cvPath(locale: Locale): string {
   return locale === "en" ? "/cv" : "/es/cv";
 }
 
+export function gamesPath(locale: Locale): string {
+  return locale === "en" ? "/games" : "/es/games";
+}
+
+const pagePaths = { home: homePath, cv: cvPath, games: gamesPath };
+
 export function blogPath(locale: Locale, slug?: string): string {
   const base = locale === "en" ? "/blog" : "/es/blog";
   return slug ? `${base}/${slug}` : base;
@@ -27,9 +33,13 @@ export function normalizePath(pathname: string): string {
   return pathname || "/";
 }
 
+function pairedPage(path: string) {
+  return Object.values(pagePaths).find(page => page("en") === path || page("es") === path);
+}
+
 export function hasLocalePair(pathname: string): boolean {
   const path = normalizePath(pathname);
-  return path === "/" || path === "/es" || path === "/cv" || path === "/es/cv" || isBlogPath(path);
+  return isBlogPath(path) || Boolean(pairedPage(path));
 }
 
 /** Every post is written in both languages, under the same slug. */
@@ -40,13 +50,8 @@ function isBlogPath(path: string): boolean {
 export function switchLocalePath(pathname: string, target: Locale): string {
   const path = normalizePath(pathname);
 
-  if (path === "/" || path === "/es") {
-    return homePath(target);
-  }
-
-  if (path === "/cv" || path === "/es/cv") {
-    return cvPath(target);
-  }
+  const page = pairedPage(path);
+  if (page) return page(target);
 
   if (isBlogPath(path)) {
     const page = path.replace(/^\/es/, "");
@@ -64,13 +69,12 @@ export function blogAlternates(slug?: string): { hreflang: string; href: string 
   ];
 }
 
-export function hreflangAlternates(page: "home" | "cv"): { hreflang: string; href: string }[] {
-  const en = page === "home" ? "/" : "/cv";
-  const es = page === "home" ? "/es" : "/es/cv";
+export function hreflangAlternates(page: keyof typeof pagePaths): { hreflang: string; href: string }[] {
+  const path = pagePaths[page];
 
   return [
-    { hreflang: "en", href: en },
-    { hreflang: "es", href: es },
-    { hreflang: "x-default", href: page === "home" ? "/" : "/cv" },
+    { hreflang: "en", href: path("en") },
+    { hreflang: "es", href: path("es") },
+    { hreflang: "x-default", href: path("en") },
   ];
 }

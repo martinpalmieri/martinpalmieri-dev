@@ -1,0 +1,209 @@
+---
+import { Image } from "astro:assets";
+import ReadingLayout from "../../layouts/ReadingLayout.astro";
+import { hreflangAlternates, t, type Locale } from "../../i18n";
+import tejo from "../../assets/games/tejo.jpg";
+import impe from "../../assets/games/impe.png";
+import GameDialog from "./GameDialog.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const games = [
+  {
+    name: "Tejo",
+    cover: tejo,
+    description: copy.games.tejo,
+    action: copy.games.play,
+    view: "game",
+    href: "https://tejo.club/",
+    embed: "https://tejo.club/",
+    trailer: locale === "es" ? "sMmETq8lMKU" : "2sZZUnojtBY",
+  },
+  {
+    name: "Impe",
+    cover: impe,
+    description: copy.games.impe,
+    action: copy.games.download,
+    view: "download",
+    href: "https://martinpalmieri.itch.io/impe",
+    embed: "https://itch.io/embed/5855830?border_width=0&bg_color=f0e6d1&fg_color=111111&link_color=03298f",
+    trailer: "PTy0EzBpSTw",
+  },
+];
+---
+
+<ReadingLayout
+  wide
+  locale={locale}
+  title={`${copy.tiles.games} | Martín Palmieri`}
+  description={copy.games.description}
+  alternates={hreflangAlternates("games")}
+>
+  <main>
+    <h1>{copy.tiles.games}</h1>
+    <div class="games">
+      {games.map(game => (
+        <article>
+          <h2>
+            <Image
+              src={game.cover}
+              alt={game.name}
+              widths={[480, 720, 1080, 1200]}
+              sizes="(max-width: 720px) 88vw, (max-width: 1320px) 42vw, 540px"
+              loading="eager"
+            />
+          </h2>
+          <p>{game.description}</p>
+          <div class="actions">
+            <a
+              class="action"
+              href={game.href}
+              data-embed={game.embed}
+              data-view={game.view}
+              data-title={game.name}
+            >
+              {game.action}
+            </a>
+            <a
+              class="trailer"
+              href={`https://www.youtube.com/watch?v=${game.trailer}`}
+              data-view="trailer"
+              data-embed={`https://www.youtube-nocookie.com/embed/${game.trailer}?autoplay=1&playsinline=1`}
+              data-title={`${copy.games.trailer} · ${game.name}`}
+            >
+              <span class="play" aria-hidden="true"></span>
+              {copy.games.trailer}<span class="sr-only"> · {game.name}</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </main>
+  <GameDialog locale={locale} />
+</ReadingLayout>
+
+<style>
+  h1 {
+    margin: clamp(2.5rem, 7vh, 5rem) 0 clamp(2rem, 5vh, 3.5rem);
+    color: theme("colors.ink");
+    font: 400 clamp(3.5rem, 6vw, 5.5rem)/1 theme("fontFamily.display");
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .games {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 3px solid theme("colors.ink");
+    box-shadow: 7px 7px 0 theme("colors.ink");
+  }
+
+  p {
+    flex: 1;
+    margin: 1.65rem 0 1.25rem;
+    font: 400 clamp(1.125rem, 1.55vw, 1.375rem)/1.45 Georgia, "Times New Roman", serif;
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: theme("colors.ink");
+    text-decoration: none;
+  }
+
+  .action {
+    padding: 0.7rem 1rem 0.6rem;
+    border: 3px solid theme("colors.ink");
+    background: theme("colors.riso.yellow");
+    box-shadow: 4px 4px 0 theme("colors.ink");
+    font: 400 clamp(1.125rem, 1.6vw, 1.5rem)/1.1 theme("fontFamily.display");
+    text-transform: uppercase;
+  }
+
+  .trailer {
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  .play {
+    border-block: 0.45em solid transparent;
+    border-left: 0.7em solid currentColor;
+  }
+
+  .actions a:focus-visible {
+    outline: 3px solid theme("colors.cobalt");
+    outline-offset: 5px;
+  }
+
+  @media (hover: hover) {
+    .action:hover {
+      box-shadow: 6px 6px 0 theme("colors.ink");
+      transform: translate(-2px, -2px);
+    }
+
+    .trailer:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  .action:active {
+    box-shadow: 1px 1px 0 theme("colors.ink");
+    transform: translate(3px, 3px);
+  }
+
+  @media (max-width: 720px) {
+    .games {
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+    }
+
+    .actions {
+      column-gap: 1rem;
+    }
+
+    .trailer {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (max-width: 365px) {
+    .actions {
+      column-gap: 0.75rem;
+    }
+
+    .action {
+      padding-inline: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .trailer {
+      font-size: 0.875rem;
+    }
+  }
+</style>

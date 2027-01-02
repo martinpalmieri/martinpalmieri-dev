@@ -11,6 +11,7 @@ const en = {
   tiles: {
     cv: "CV",
     blog: "Blog",
+    games: "Games",
     music: "Music",
     art: "Art",
     contact: "Contact",
@@ -30,6 +31,15 @@ const en = {
     next: "Next experience",
     statusOf: "of",
     present: "Present",
+  },
+  games: {
+    description: "Play Tejo in your browser and download Impe for Windows and Mac.",
+    tejo: "Throw your discs as close as you can to the tejín. Take on eight rivals on the beach or play a friend online.",
+    impe: "Impe wants to go to the sun. The rocket costs 500 neons. He has none. Luckily, the fair is in town.",
+    play: "Play on tejo.club",
+    download: "Download on itch.io",
+    trailer: "Watch trailer",
+    open: "Open in a new tab",
   },
   blog: {
     title: "Blog | Martín Palmieri",
@@ -55,6 +65,7 @@ const es: typeof en = {
   tiles: {
     cv: "CV",
     blog: "Blog",
+    games: "Juegos",
     music: "Música",
     art: "Arte",
     contact: "Contacto",
@@ -74,6 +85,15 @@ const es: typeof en = {
     next: "Experiencia siguiente",
     statusOf: "de",
     present: "Actualidad",
+  },
+  games: {
+    description: "Jugá al Tejo en el navegador y descargá Impe para Windows y Mac.",
+    tejo: "Tirá tus tejos lo más cerca posible del tejín. Enfrentate a ocho rivales en la playa o jugá online con un amigo.",
+    impe: "Impe quiere ir al sol. El cohete cuesta 500 neones. Impe tiene 0. Por suerte, llegó la Feria.",
+    play: "Jugá en tejo.club",
+    download: "Descargá en itch.io",
+    trailer: "Ver tráiler",
+    open: "Abrir en otra pestaña",
   },
   blog: {
     title: "Blog | Martín Palmieri",
